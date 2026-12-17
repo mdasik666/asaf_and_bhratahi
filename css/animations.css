@@ -1,0 +1,278 @@
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-55px);
+  }
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: rotate(-6deg) scale(0.8);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotateY(-158deg);
+  }
+}
+@keyframes approach {
+  to {
+    transform: translateZ(500px) scale(1.2);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-10vh);
+  }
+  to {
+    transform: translate(45px, 110vh) rotate(320deg);
+  }
+}
+@keyframes flap {
+  to {
+    transform: translateY(-120%) rotateX(115deg);
+  }
+}
+@keyframes part {
+  to {
+    transform: rotateY(-105deg);
+  }
+}
+@keyframes lift {
+  to {
+    transform: translateY(-110%);
+  }
+}
+@keyframes flow {
+  to {
+    background-position: 100% 100%;
+  }
+}
+@keyframes zoom {
+  from {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening {
+    animation: fade 0.55s 0.8s reverse both;
+    pointer-events: none;
+  }
+  .Book.opening .face {
+    animation: turn 1.25s ease-in-out both;
+  }
+  .Book.opening .book,
+  .Doors.opening .book {
+    animation: approach 1.35s ease-in both;
+  }
+  .opening:is(.Bloom, .Garden) .book {
+    animation: bloom 1.3s reverse both;
+  }
+  .opening.Garden .words {
+    animation: grow 0.8s reverse both;
+  }
+  .opening.Temple .book {
+    animation: lift 1.3s both;
+  }
+  .opening.Curtain .book {
+    animation: curtain 1.2s reverse both;
+  }
+  .opening.Envelope .face {
+    transform-origin: top;
+    animation: flap 1.3s both;
+  }
+  .Doors.opening .face {
+    opacity: 0;
+  }
+  .Doors.opening .book:before,
+  .Doors.opening .book:after {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: var(--art) left center/200% 100%;
+    transform-origin: left;
+    animation: part 1.3s both;
+  }
+  .Doors.opening .book:after {
+    inset: 0 0 0 50%;
+    background-position: right;
+    transform-origin: right;
+    animation-name: partRight;
+  }
+  .visible.Rise .sheet {
+    animation: rise 1s both;
+  }
+  .visible.Fade .sheet,
+  [data-textmotion="Fade"] .visible h2,
+  [data-photomotion="Fade"] .visible img {
+    animation: fade 1s both;
+  }
+  .visible.Zoom .sheet,
+  [data-photomotion="Zoom"] .visible img {
+    animation: zoom 1s both;
+  }
+  .visible.Bloom .sheet {
+    animation: bloom 1.2s both;
+  }
+  .visible.Unfold .sheet,
+  [data-textmotion="Reveal"] .visible h2 {
+    animation: unfold 1s both;
+  }
+  .visible.Curtain .sheet {
+    animation: curtain 1.2s both;
+  }
+  .visible.Slide .sheet {
+    animation: slide 0.9s both;
+  }
+  .visible.Pop .sheet {
+    animation: pop 0.8s both;
+  }
+  .effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 6;
+  }
+  .effects i {
+    position: absolute;
+    top: 0;
+    color: var(--accent);
+    font-size: 18px;
+    opacity: 0.7;
+    animation: drift linear infinite;
+  }
+  .effects i:empty {
+    width: 10px;
+    height: 16px;
+    background: linear-gradient(120deg, #e59b90, #ffe4ce);
+    border-radius: 90% 0 80% 0;
+  }
+  section:not(.inview) * {
+    animation-play-state: paused !important;
+  }
+  .t7 .inview {
+    animation: flow 7s alternate infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .t3 .inview .portrait {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@keyframes partRight {
+  to {
+    transform: rotateY(105deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .Bloom.opening .face {
+    animation: flowerOpen 1.2s both;
+  }
+  .Garden.opening .face {
+    animation: gardenOpen 1.3s both;
+  }
+  .Temple.opening .face {
+    animation: unfold 1s reverse both;
+  }
+  @keyframes flowerOpen {
+    from {
+      clip-path: circle(80%);
+    }
+    to {
+      clip-path: circle(0);
+    }
+  }
+  @keyframes gardenOpen {
+    to {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+}
+
+.Envelope .flap {
+  position: absolute;
+  inset: 0 0 75%;
+  background: linear-gradient(135deg, var(--secondary), #fce1d6);
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
+  transform-origin: top;
+}
+.Envelope .flap:after {
+  content: "♥";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 44%;
+  top: 44%;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--bg);
+  font-size: 5cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .Envelope.opening .flap {
+    animation: unseal 0.6s both;
+  }
+  .Envelope.opening .face {
+    animation: dropEnvelope 0.8s 0.48s both;
+  }
+  @keyframes unseal {
+    to {
+      transform: rotateX(175deg);
+    }
+  }
+  @keyframes dropEnvelope {
+    to {
+      transform: translateY(120%);
+    }
+  }
+}

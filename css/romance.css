@@ -1,0 +1,418 @@
+.wreath {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  top: 0;
+  left: 50%;
+  width: min(34vw, 18svh, 175px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -62%);
+  filter: drop-shadow(0 4px 3px #41170944);
+}
+header:has(.wreath) .book {
+  width: min(90vw, 52svh, 510px);
+  margin-top: 8svh;
+}
+.wreath i,
+.confettiCloud i {
+  display: block;
+  position: absolute;
+  aspect-ratio: 1;
+  background-image: var(--roses);
+  background-size: 300% 300%;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+}
+.confettiCloud {
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confettiCloud i {
+  top: 0;
+  left: 0;
+}
+.confettiCloud .glint {
+  background: linear-gradient(120deg, #bc852b, #ffedad, #cca248);
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+}
+.dateCard {
+  width: min(100%, 410px);
+  margin: 22px auto 8px;
+  perspective: 1050px;
+  text-align: center;
+  container-type: inline-size;
+}
+.hinge {
+  position: relative;
+  min-height: 176px;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+.keepsake,
+.foil {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: inherit;
+  padding: 22px 14px;
+  box-sizing: border-box;
+  border: 4px double #ac7836;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px #532e111f;
+  backface-visibility: hidden;
+}
+.keepsake {
+  color: var(--primary);
+  background: var(--bg);
+  min-height: 185px;
+}
+.keepsake strong {
+  font: 400 clamp(23px, 10cqw, 38px)/1.22 var(--heading);
+  text-wrap: balance;
+}
+.keepsake span {
+  color: var(--accent);
+  font-size: 20px;
+}
+.foil {
+  position: absolute;
+  inset: 0;
+  color: #562d0d;
+  background: linear-gradient(130deg, #efc375, #fff0c9, #d4a45d);
+  cursor: pointer;
+  transition:
+    transform 0.8s,
+    opacity 0.5s,
+    clip-path 0.65s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.foil:focus-visible {
+  outline: 3px solid var(--primary);
+}
+.foilHint {
+  position: relative;
+  font: 600 clamp(15px, 6.8cqw, 23px)/1.3 Georgia;
+  max-width: 230px;
+  pointer-events: none;
+}
+.foilHint b {
+  display: block;
+  font-size: 29px;
+  margin-bottom: 6px;
+}
+.foil:before,
+.foil:after {
+  content: "";
+  width: 39px;
+  aspect-ratio: 1;
+  position: absolute;
+  z-index: 1;
+  background: var(--roses) 50% 50% / 300% 300%;
+  top: -8px;
+  left: -8px;
+}
+.foil:after {
+  inset: auto -8px -8px auto;
+  transform: rotate(170deg);
+}
+.Scratch .foil,
+.Scroll .foil {
+  touch-action: none;
+}
+.Scratch .foil {
+  background: transparent;
+  cursor: crosshair;
+}
+.foil canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+.scratching .foilHint {
+  opacity: 0;
+}
+.done .foil {
+  pointer-events: none;
+  opacity: 0;
+}
+.dateCard .revealButton {
+  color: var(--primary);
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 13px;
+  padding: 10px;
+  margin: 8px 0 0;
+}
+.announcement {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@supports (transform-style: preserve-3d) {
+  .Flip .keepsake {
+    transform: rotateY(180deg);
+  }
+  .Flip.done .hinge {
+    transform: rotateY(180deg);
+  }
+  .Flip.done .foil {
+    opacity: 1;
+  }
+}
+.Scroll .foil {
+  border-block: 12px ridge #d09a48;
+  cursor: grab;
+  transform: translateY(var(--pull, 0%));
+  transition: transform 0.05s linear;
+  clip-path: inset(0 0 var(--pull, 0%));
+}
+.Scroll.done .foil {
+  --pull: 100% !important;
+  transition: 0.5s;
+}
+.Envelope .foil {
+  background:
+    linear-gradient(30deg, #fff3d2 49%, #c59751 50%, #fff1d0 51%) left/50% 100%
+      no-repeat,
+    linear-gradient(-30deg, #fff3d2 49%, #c59751 50%, #fff1d0 51%) right/50%
+      100% no-repeat;
+  transform-origin: top;
+}
+.Envelope .foilHint b {
+  margin: 0 auto 18px;
+  width: 52px;
+  line-height: 52px;
+  border-radius: 50%;
+  background: #81233b;
+  color: #ffdf99;
+  border: 4px double;
+  box-shadow: 0 4px 8px #46151d50;
+}
+.Envelope.done .foil {
+  transform: rotateX(120deg);
+}
+.Tap.done .foil {
+  transform: scale(1.18) rotate(6deg);
+}
+@keyframes unfurlRose {
+  from {
+    scale: 0.1;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes swayRose {
+  to {
+    translate: 0 -4px;
+    rotate: 3deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wreath i {
+    animation: unfurlRose 0.7s backwards;
+  }
+  .wreath {
+    animation: swayRose 3s ease-in-out infinite alternate;
+  }
+  .opening .wreath {
+    opacity: 0;
+    scale: 1.25;
+    transition: 0.65s;
+  }
+  .inview .Flip .foilHint b,
+  .inview .Scroll .foilHint b {
+    animation: swayRose 0.8s infinite alternate;
+  }
+  .Tap.done .keepsake span {
+    animation: unfurlRose 0.65s both;
+  }
+}
+@media (max-height: 490px) {
+  header:has(.wreath) .book {
+    width: min(75vw, 290px);
+    margin-top: 52px;
+  }
+}
+.floatRoses {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.floatRoses i {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  width: 14%;
+  background-image: var(--roses);
+  background-size: 300% 300%;
+  filter: drop-shadow(3px 8px 6px #45182736);
+  animation: bobRose 4.5s ease-in-out alternate infinite;
+}
+.floatRoses i:first-child {
+  left: -9%;
+  bottom: 7%;
+}
+.floatRoses i:nth-child(2) {
+  left: -19%;
+  top: 21%;
+  width: 10%;
+  animation-delay: -1.4s;
+}
+.floatRoses i:nth-child(3) {
+  right: -10%;
+  top: 8%;
+  width: 12%;
+  animation-delay: -3s;
+}
+.floatRoses i:nth-child(4) {
+  right: -20%;
+  bottom: 22%;
+  animation-delay: -2s;
+}
+.opening .floatRoses {
+  opacity: 0;
+  transition: 0.75s;
+}
+@keyframes bobRose {
+  from {
+    transform: translateY(-12%) rotate(-14deg);
+  }
+  to {
+    transform: translateY(20%) rotate(17deg);
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .floatRoses i:nth-child(even) {
+    display: none;
+  }
+  .floatRoses i:first-child {
+    left: -5%;
+    bottom: -4%;
+  }
+  .floatRoses i:nth-child(3) {
+    right: -5%;
+    top: -4%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wreath,
+  .floatRoses {
+    animation: none;
+  }
+}
+
+/* The foil and revealed date stay aligned as the preview resizes. */
+.dateCard.shaped {
+  width: min(100%, 330px);
+}
+.shaped .hinge {
+  aspect-ratio: 1;
+  min-height: 0;
+  filter: drop-shadow(0 9px 7px #50271021);
+}
+.shaped .keepsake,
+.shaped .foil,
+.shaped svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+.shaped .foil:before,
+.shaped .foil:after {
+  display: none;
+}
+.shaped .rim {
+  pointer-events: none;
+}
+.shaped .foilHint,
+.shaped .keepsake strong {
+  position: relative;
+  line-height: 1.22;
+}
+.shaped .foilHint {
+  color: var(--hintInk);
+  font-size: 6.1cqw;
+  letter-spacing: -0.02em;
+}
+.shaped .foilHint b {
+  font-size: 10cqw;
+  line-height: 1;
+  margin: 0 auto 2cqw;
+}
+.shaped .keepsake strong {
+  white-space: pre-line;
+  font: 500 9.1cqw/1.14 var(--heading);
+}
+.shaped .keepsake span {
+  display: block;
+  font: 600 3.9cqw/1.5 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 2cqw;
+  color: var(--primary);
+}
+.foil-heart .foilHint,
+.foil-heart .keepsake strong {
+  transform: translateY(-4%);
+}
+.foil-heart .keepsake strong {
+  font-size: 11.5cqw;
+}
+.foil-diamond .foilHint,
+.foil-star .foilHint {
+  font-size: 5.5cqw;
+}
+.foil-diamond .keepsake strong,
+.foil-star .keepsake strong {
+  font-size: 7.5cqw;
+}
+.foil-arch .foilHint,
+.foil-arch .keepsake strong {
+  transform: translateY(12%);
+}
+.foil-arch .keepsake strong {
+  font-size: 8cqw;
+}
+.foil-circle .foilHint {
+  font-family: var(--heading);
+  font-weight: 500;
+}
+.foil-emerald .foilHint {
+  text-shadow: 0 1px 4px #123b31;
+}
+.foil-emerald .rim {
+  --edge: #debd72;
+}
+.foil-star .foilHint {
+  font-family: var(--heading);
+  font-weight: 700;
+}
+

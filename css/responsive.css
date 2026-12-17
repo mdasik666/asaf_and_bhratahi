@@ -1,0 +1,64 @@
+@media (max-width: 690px) {
+  body {
+    font-size: 15px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .sheet {
+    max-width: 90vw;
+  }
+  section {
+    padding-block: calc(var(--space) * 0.8);
+  }
+  section:before {
+    background-size: cover;
+  }
+  .t2 .sheet {
+    max-width: 82vw;
+  }
+  .t3 h2 {
+    font-size: 40px;
+  }
+  article {
+    padding-inline: 16px;
+  }
+  .t6 article {
+    padding: 30px;
+  }
+  button,
+  a {
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+}
+@media (min-width: 950px) {
+  section:before {
+    background-size: auto 100%;
+    background-repeat: space;
+  }
+  header:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--art) center/cover;
+    opacity: 0.12;
+  }
+}
+@media (max-height: 490px) {
+  .book {
+    width: min(80vw, 340px);
+  }
+  header {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effects {
+    display: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,185 @@
+.place {
+  padding: 20px 8px;
+  margin: 17px auto;
+  max-width: 540px;
+  background: color-mix(in srgb, var(--theme, var(--accent)) 8%, var(--bg));
+  border-radius: 16px;
+  text-align: center;
+  color: var(--ink);
+  border: 1px solid
+    color-mix(in srgb, var(--theme, var(--accent)) 35%, transparent);
+}
+.mainVenue {
+  padding: 34px 14px;
+  max-width: 620px;
+}
+.place strong {
+  display: block;
+  color: var(--primary);
+  font: 500 clamp(22px, 4vw, 31px)/1.22 var(--heading);
+  text-wrap: balance;
+}
+.mainVenue strong {
+  font-size: clamp(30px, 5vw, 42px);
+}
+.place address {
+  margin: 10px auto;
+  font-size: 0.92em;
+  white-space: pre-line;
+  font-style: normal;
+}
+.venuePin {
+  width: 28px;
+  height: 34px;
+  display: block;
+  margin: 0 auto 12px;
+  color: var(--primary);
+}
+.place a {
+  font-size: 13px;
+  padding: 11px 14px;
+  margin: 4px;
+  max-width: 100%;
+}
+.mapPreview summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 14px;
+  margin: 12px auto;
+}
+.mapPreview iframe {
+  border: 0;
+  width: 100%;
+  height: 230px;
+  border-radius: 12px;
+}
+.mapPreview.Oval iframe {
+  border-radius: 45%;
+}
+.eventIcon,
+.roseIcon {
+  display: block;
+  margin: 0 auto 12px;
+  width: 62px;
+  height: 52px;
+  color: var(--theme);
+}
+.roseIcon {
+  background: var(--roses) 50% 50% / 300% 300%;
+  width: 52px;
+}
+#events article,
+#reception article {
+  border-bottom: 4px solid var(--theme);
+  overflow-wrap: anywhere;
+}
+
+/* A section follows the current slide. Lists keep independent card backgrounds. */
+:is(#events, #reception)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--active-photo, none) center/cover no-repeat;
+  opacity: 0.19;
+  mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent);
+}
+:is(#events, #reception) article.photoEvent {
+  position: relative;
+  isolation: isolate;
+  padding: calc(clamp(76px, 15vh, 148px) + var(--photo-clearance, 0px)) 22px 34px;
+}
+#events article.photoEvent {
+  --photo-clearance: clamp(32px, 5svh, 48px);
+}
+article.photoEvent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(
+      transparent,
+      rgba(20, 12, 18, 0.59) calc(76px + var(--photo-clearance, 0px)),
+      rgba(20, 12, 18, 0.74)
+    ),
+    var(--event-photo) center 30% / cover no-repeat;
+}
+.photoEvent .eventDetails {
+  color: #fffaf1;
+  text-shadow: 0 1px 4px #160d12ad;
+}
+.photoEvent .eventDetails :is(h3, p, strong, small, .eventIcon):not(.place *) {
+  color: inherit;
+}
+article.photoEvent .place {
+  padding-inline: 6px;
+  background: #140c124d;
+  border-color: #ffffff59;
+  color: inherit;
+}
+.photoEvent .place :is(strong, summary, .venuePin) {
+  color: inherit;
+}
+.photoEvent .place a {
+  text-shadow: none;
+}
+article .eventPhotos img {
+  object-fit: contain;
+  border-radius: 0;
+}
+.eventPhotos {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.eventPhotos img {
+  width: 28%;
+  aspect-ratio: 1;
+  margin: 14px 0 0;
+}
+#events .Horizontal {
+  max-width: 100%;
+}
+#events .Horizontal article {
+  padding: 28px 14px;
+}
+.eventList.Timeline {
+  border-left: 1px solid var(--accent);
+  padding-left: 18px;
+  max-width: 570px;
+  margin: 24px auto;
+}
+.eventList.Timeline article {
+  position: relative;
+  text-align: left;
+  margin: 28px 0;
+}
+.Timeline article:before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 48px;
+  width: 16px;
+  height: 16px;
+  background: var(--theme);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+  border-radius: 50%;
+}
+.Stacked article {
+  box-shadow:
+    0 12px 0 -6px var(--secondary),
+    0 13px 0 -6px var(--accent),
+    0 16px 30px #32130816;
+  margin-bottom: 36px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inview .venuePin {
+    animation: swayRose 1.7s alternate infinite;
+  }
+}
