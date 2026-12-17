@@ -13,7 +13,7 @@ const safe = (x) =>
       ],
   );
 const asset = (x) =>
-  /^(?:\/invitation\/assets\/(?:backgrounds|music)\/|\/uploads\/|assets\/(?:images|music|backgrounds)\/)[\w.-]+$|^data:(?:image\/webp|audio\/mpeg);base64,[\w+/=]+$/.test(
+  /^(?:\/invitation\/assets\/(?:backgrounds|music)\/|\/uploads\/|assets\/(?:images|music|backgrounds)\/)[\w.-]+$|^data:(?:image\/(?:webp|jpeg|png)|audio\/mpeg);base64,[\w+/=]+$/.test(
     x,
   )
     ? x

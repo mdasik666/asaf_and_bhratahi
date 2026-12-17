@@ -1,1 +1,1 @@
-Extract the whole folder and open index.html, or publish its contents on a static host. Keep all relative paths. The page embeds a snapshot of data/wedding.json for offline access. Edit in Vowly and export again to update. Tap Open invitation to start the included MP3 music when music is enabled. Directions need internet.
+Extract this folder before opening index.html. Click Open invitation to start music.
