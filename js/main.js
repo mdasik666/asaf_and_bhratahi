@@ -13,7 +13,7 @@ const safe = (x) =>
       ],
   );
 const asset = (x) =>
-  /^(?:\/invitation\/assets\/(?:backgrounds|music)\/|\/uploads\/|assets\/(?:images|music|backgrounds)\/)[\w.-]+$|^data:(?:image\/(?:webp|jpeg|png)|audio\/mpeg);base64,[\w+/=]+$/.test(
+  /^(?:\/invitation\/assets\/(?:backgrounds|music)\/|\/uploads\/|assets\/(?:images|music|backgrounds)\/)[\w.-]+$|^data:(?:image\/webp|audio\/mpeg);base64,[\w+/=]+$/.test(
     x,
   )
     ? x
@@ -50,7 +50,6 @@ function sections(d, t, names) {
     dateCard(d) +
     text(d.ceremony) +
     text(hours(d.start) + " – " + hours(d.end));
-  const parentNames = text(d.groomParents) + text(d.brideParents);
   const photos = d.photos.filter((p) => p.gallery);
   const story = d.photos.filter((p) => p.story);
   // Keep the gallery independently movable and hideable in the editor.
@@ -84,7 +83,7 @@ function sections(d, t, names) {
       : "",
     reception: title("Reception") + eventCard(d.reception, t, 0),
     venue: venue(d),
-    closing: t.close({ names, parents: parentNames, message: text(d.closing) }),
+    closing: t.close({ names, parents: "", message: text(d.closing) }),
   };
   return d.order
     .filter(
@@ -139,6 +138,25 @@ function openInvitation() {
       document.body.classList.remove("locked");
       main.classList.remove("waiting");
       window.scrollTo(0, 0);
+      const hint = document.createElement("button");
+      hint.id = "scrollHint";
+      hint.type = "button";
+      hint.setAttribute("aria-label", "Scroll down for more");
+      hint.innerHTML = 'Scroll down for more <span aria-hidden="true">↓</span>';
+      hint.onclick = () => {
+        hint.remove();
+        document.querySelector("main section")?.scrollIntoView({
+          behavior: reduced ? "instant" : "smooth",
+        });
+      };
+      main.append(hint);
+      addEventListener(
+        "scroll",
+        () => {
+          if (scrollY > 40) hint.remove();
+        },
+        { once: true, passive: true },
+      );
       syncSectionMusic();
       observe();
     },
