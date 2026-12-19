@@ -21,7 +21,7 @@ function setPlayback(on) {
   const id = ++attempt;
   wanted = Boolean(track && on);
   musicState();
-  if (!wanted) {
+  if (!wanted || document.visibilityState !== "visible") {
     audio.pause();
     return;
   }
@@ -36,6 +36,20 @@ audio.onended = () => {
   positions.delete(track);
   setPlayback(false);
 };
+function syncPagePlayback() {
+  if (document.visibilityState !== "visible") {
+    ++attempt;
+    audio.pause();
+    return;
+  }
+  if (wanted && track) setPlayback(true);
+}
+document.addEventListener("visibilitychange", syncPagePlayback);
+addEventListener("pagehide", () => {
+  ++attempt;
+  audio.pause();
+});
+addEventListener("pageshow", syncPagePlayback);
 function festivitiesVisible() {
   const rect =
     opened && document.getElementById("events")?.getBoundingClientRect();
