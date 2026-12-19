@@ -150,13 +150,12 @@ function openInvitation() {
         });
       };
       main.append(hint);
-      addEventListener(
-        "scroll",
-        () => {
-          if (scrollY > 40) hint.remove();
-        },
-        { once: true, passive: true },
-      );
+      const hideHintOnScroll = () => {
+        if (scrollY <= 40) return;
+        hint.remove();
+        removeEventListener("scroll", hideHintOnScroll);
+      };
+      addEventListener("scroll", hideHintOnScroll, { passive: true });
       syncSectionMusic();
       observe();
     },

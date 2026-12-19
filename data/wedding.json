@@ -5,7 +5,7 @@
   "venue": "T.A.S Jamal Mahal",
   "heading": "playfair-display",
   "body": "montserrat",
-  "cover": "assets/images/eb14a40a-0454-48f3-96ac-e2d664cf5a0d.webp",
+  "cover": "assets/images/6ac3d2b0-0480-49e1-b267-6cd943cc027f.webp",
   "portrait": "",
   "background": "",
   "mp3": "assets/music/manamaganin-sathiyam.mp3",
@@ -14,20 +14,20 @@
   "volume": 50,
   "events": [
     {
-      "coverImage": "assets/images/2e3334f5-2464-4160-8003-7c1fe0358385.webp",
+      "coverImage": "assets/images/0153fc13-675b-4ed7-aac9-c9bed11943b9.webp",
       "name": "Haldi",
       "date": "2027-01-09",
       "start": "00:00",
       "end": "14:00",
       "venue": "Malange Away from home",
       "description": "",
-      "dress": "Yellow",
+      "dress": "Yellow shades",
       "color": "#edb336",
       "illustration": "",
       "photos": []
     },
     {
-      "coverImage": "assets/images/38e271da-b8b6-4e90-9993-a11373b1b944.webp",
+      "coverImage": "assets/images/c27d71cf-16ce-4460-a6aa-0e8fd02a0836.webp",
       "name": "Sangeet",
       "date": "2027-01-09",
       "start": "17:00",
@@ -40,14 +40,14 @@
       "photos": []
     },
     {
-      "coverImage": "assets/images/a3189f8a-41da-4be4-88e7-01257b72c06b.webp",
-      "name": "Bacelorate",
+      "coverImage": "assets/images/2d458e66-470e-4585-bc6e-36a9fb354448.webp",
+      "name": "Bachelorette",
       "date": "2027-01-09",
       "start": "19:00",
       "end": "22:00",
       "venue": "Malange Away from home",
       "description": "",
-      "dress": "Indo-western",
+      "dress": "No specific preference",
       "color": "#754693",
       "illustration": "",
       "photos": []
@@ -67,19 +67,19 @@
   },
   "photos": [
     {
-      "url": "assets/images/eb14a40a-0454-48f3-96ac-e2d664cf5a0d.webp",
+      "url": "assets/images/6ac3d2b0-0480-49e1-b267-6cd943cc027f.webp",
       "caption": "",
       "gallery": false,
       "story": true
     },
     {
-      "url": "assets/images/2eb930c3-a5a1-4877-8154-c1ad1c6e25c5.webp",
+      "url": "assets/images/08157d0c-afb1-435a-b3ee-0c5dc3310efb.webp",
       "caption": "",
       "gallery": false,
       "story": true
     },
     {
-      "url": "assets/images/96c6ab20-46b7-4148-b848-2b9f4f2cca0c.webp",
+      "url": "assets/images/95c82305-41c6-4eb1-adf9-e7950919f2c1.webp",
       "caption": "",
       "gallery": false,
       "story": true
